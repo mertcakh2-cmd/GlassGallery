@@ -2,7 +2,9 @@
     <application
         android:theme="@android:style/Theme.Material.Light.NoActionBar"
         android:label="GlassGallery"
+        android:allowBackup="true"
         android:usesCleartextTraffic="false">
+
         <activity
             android:name=".MainActivity"
             android:exported="true">
