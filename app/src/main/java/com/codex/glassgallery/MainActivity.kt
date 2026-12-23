@@ -5,6 +5,7 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.activity.result.PickVisualMediaRequest
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
@@ -22,6 +23,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.text.font.FontWeight
 import android.net.Uri
+import coil.compose.rememberAsyncImagePainter
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -126,7 +128,9 @@ fun GalleryApp() {
                         Button(
                             onClick = {
                                 picker.launch(
-                                    ActivityResultContracts.PickVisualMedia.ImageOnly
+                                    PickVisualMediaRequest(
+                                        ActivityResultContracts.PickVisualMedia.ImageOnly
+                                    )
                                 )
                             },
                             modifier = Modifier.fillMaxWidth()
@@ -150,8 +154,7 @@ fun GalleryApp() {
                                 ) {
                                     Column(Modifier.padding(8.dp)) {
                                         androidx.compose.foundation.Image(
-                                            painter = androidx.compose.ui.res
-                                                .rememberAsyncImagePainter(uri),
+                                            painter = rememberAsyncImagePainter(uri),
                                             contentDescription = "Photo",
                                             modifier = Modifier
                                                 .fillMaxWidth()
